@@ -210,6 +210,20 @@
     </div>
 
     <script>
+        // Centralized in constants.js: uses window.* if loaded, with standalone fallback for GitHub Pages.
+        const ETHICAL_SPEED_DATING_BRAND_NAME = (typeof window !== 'undefined' && window.ETHICAL_SPEED_DATING_BRAND_NAME) || 'Ethical Speed Dating';
+        const CULTURED_DATING_BRAND_NAME = (typeof window !== 'undefined' && window.CULTURED_DATING_BRAND_NAME) || 'Cultured Dating';
+
+        const isCulturedDating = window.location.href.toLowerCase().includes('cultureddating');
+        if (isCulturedDating) {
+            const brandPattern = new RegExp(ETHICAL_SPEED_DATING_BRAND_NAME, 'g');
+            document.title = document.title.replace(brandPattern, CULTURED_DATING_BRAND_NAME);
+            const heading = document.querySelector('h1');
+            if (heading) {
+                heading.innerHTML = heading.innerHTML.replace(brandPattern, CULTURED_DATING_BRAND_NAME);
+            }
+        }
+
         // Production backend server candidate URLs (redundancy and failover).
         // Centralized in constants.js: uses window.PRODUCTION_BACKEND_URLS if loaded, with standalone fallback.
         const PRODUCTION_BACKEND_URLS = (typeof window !== 'undefined' && Array.isArray(window.PRODUCTION_BACKEND_URLS))
@@ -288,7 +302,8 @@
                     firstName: document.getElementById('firstName').value,
                     sex: document.getElementById('sex').value,
                     description: document.getElementById('description').value,
-                    photo: photoBase64
+                    photo: photoBase64,
+                    sourceUrl: window.location.href
                 };
 
                 const candidateUrls = getCandidateBackendUrls();
